@@ -28,8 +28,8 @@ export default async (request) => {
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
   if (!allowedOrigin(request)) return json({ error: "Origin not allowed." }, 403);
   if (limited(request)) return json({ error: "Too many requests. Wait one minute and try again." }, 429);
-  const adminSecret = env("VAULT_ADMIN_KEY"); const apiKey = env("OPENAI_API_KEY");
-  if (adminSecret.length < 32 || !apiKey) return json({ error: "Runner is not configured. Add VAULT_ADMIN_KEY and OPENAI_API_KEY in Netlify, then redeploy." }, 503);
+  const adminSecret = env("VAULT_ADMIN_KEY"); const apiKey = env("AI_API_KEY") || env("OPENAI_API_KEY");
+  if (adminSecret.length < 32 || !apiKey) return json({ error: "Runner is not configured. Add VAULT_ADMIN_KEY and AI_API_KEY in Netlify, then redeploy." }, 503);
   if (!safeEqual(request.headers.get("x-vault-admin-key") || "", adminSecret)) return json({ error: "Access denied. Check your runner admin key." }, 401);
   let body; try { body = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
   const agentKey = String(body.agent || ""); const mission = String(body.mission || "").trim();
@@ -46,7 +46,7 @@ Boundaries: never spend, publish, send, transact, change settings, or commit the
 `;
   const systemPrompt = `You are ${agentName}, a specialist workflow inside Vault Foundry for Ark Angel Treasures. ${creed}\n${instructions}\nOperating rules: Do not claim you performed external actions. Do not send messages, publish, purchase ads, spend money, change payment settings, or modify records. Draft and advise only. Be candid about uncertainty. Distinguish user-provided claims from verified facts. Never invent sales, reviews, customers, inventory, certifications, assay results, precious-metal grades, provenance, partnerships, or revenue. Protect confidential locations and secrets. Use concise headings and actionable steps.`;
   try {
-    const upstream = await fetch("https://api.openai.com/v1/chat/completions", { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, body: JSON.stringify({ model: env("OPENAI_MODEL") || "gpt-4.1-mini", temperature: 0.4, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: mission }] }) });
+    const aiBase = (env("AI_BASE_URL") || "https://api.openai.com/v1").replace(/\/$/, ""); const upstream = await fetch(`${aiBase}/chat/completions`, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, body: JSON.stringify({ model: env("AI_MODEL") || env("OPENAI_MODEL") || "gpt-4.1-mini", temperature: 0.4, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: mission }] }) });
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) return json({ error: (result?.error?.message || "AI provider request failed.").slice(0, 400) }, 502);
     const output = result?.choices?.[0]?.message?.content;
