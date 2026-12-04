@@ -25,6 +25,16 @@
   to = "/.netlify/functions/stripe-webhook"
   status = 200
 
+[[redirects]]
+  from = "/api/radio/status"
+  to = "/.netlify/functions/radio-status"
+  status = 200
+
+[[redirects]]
+  from = "/api/radio/agent"
+  to = "/.netlify/functions/radio-agent"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

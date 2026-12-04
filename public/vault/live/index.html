@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="UnseenSeven Radio — Music, frequency and discovery.">
+  <title>UnseenSeven Radio</title>
+  <link rel="stylesheet" href="/vault/live/radio.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="/">UNSEENSEVEN</a>
+      <span class="live-mark"><i></i> RADIO</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">THE SOUND OF THE UNSEEN</p>
+      <h1 id="station-name">UNSEENSEVEN<br><span>RADIO</span></h1>
+      <p id="tagline" class="tagline">Music • Frequency • Discovery</p>
+
+      <div class="disc-wrap" aria-hidden="true">
+        <div class="disc"><div class="disc-center">US7</div></div>
+      </div>
+
+      <div class="status-line">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Checking stream…</span>
+      </div>
+
+      <div class="track">
+        <div class="track-label">NOW PLAYING</div>
+        <div id="track-title" class="track-title">UnseenSeven Radio</div>
+        <div id="track-artist" class="track-artist">Live stream</div>
+      </div>
+
+      <div class="controls">
+        <button id="play-button" class="play" type="button">▶ LISTEN LIVE</button>
+        <button id="retry-button" class="secondary" type="button">RECONNECT</button>
+      </div>
+      <audio id="radio-audio" controls preload="none"></audio>
+      <p class="hint">Audio begins when you press Listen Live.</p>
+    </section>
+
+    <section class="agent-panel">
+      <p class="eyebrow">OWNER WORKSPACE</p>
+      <h2>RADIO INTELLIGENCE</h2>
+      <p class="hint">Generate programming and growth plans. This assistant drafts recommendations; it does not publish or spend.</p>
+      <label for="owner-key">Vault owner key</label>
+      <input id="owner-key" type="password" autocomplete="off"
+             placeholder="Enter your Netlify VAULT_ADMIN_KEY">
+      <label for="agent-role">Agent role</label>
+      <select id="agent-role">
+        <option value="show-director">Show director</option>
+        <option value="music-director">Music director</option>
+        <option value="audience">Audience and community</option>
+        <option value="sponsorship">Sponsorship research</option>
+        <option value="rights">Music rights guardian</option>
+        <option value="reliability">Radio reliability</option>
+      </select>
+      <label for="agent-task">What should the agent work on?</label>
+      <textarea id="agent-task" rows="4" maxlength="3000"
+        placeholder="Example: Draft a two-hour late-night show plan using my original music."></textarea>
+      <button id="agent-button" class="secondary" type="button">GENERATE PLAN</button>
+      <pre id="agent-output" aria-live="polite">Your generated plan will appear here.</pre>
+    </section>
+
+    <footer>
+      <span>UNSEENSEVEN RADIO</span>
+      <span>TRUTH • CREATIVITY • DISCOVERY</span>
+    </footer>
+  </main>
+  <script src="/vault/live/radio.js"></script>
+</body>
+</html>
