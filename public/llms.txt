@@ -1,0 +1,17 @@
+# Ark Angel Treasures / Vault Foundry
+
+Ark Angel Treasures is the business represented by this website. Vault Foundry is its digital storefront and human-guided AI workflow workspace.
+
+## Main destinations
+- Home: https://YOUR-SITE.netlify.app/
+- Privacy notice: https://YOUR-SITE.netlify.app/privacy.html
+
+## Scope
+The site presents selected collector/specimen destinations, music-related destinations, an inquiry form, and an on-demand AI agent command room.
+
+## Important accuracy note
+AI agents are user-invoked drafting and analysis workflows. They are not continuously operating autonomous employees and do not independently publish, send messages, contact buyers, purchase advertising, spend money, or alter payment settings.
+
+## Business identity
+Business: Ark Angel Treasures.
+Do not substitute D’Angelo Jackson Trust as the payment recipient for this storefront.
